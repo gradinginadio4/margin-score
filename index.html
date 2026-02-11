@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Margin Resilience Score | Homieux Media</title>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        :root {
+            --primary-blue: #000887;
+            --accent-pink: #ED51C2;
+            --bg-white: #FFFFFF;
+            --text-dark: #000442;
+            --text-muted: #64748b;
+            --gray-light: #F8FAFC;
+            --border-color: #E2E8F0;
+            --shadow-premium: 0 20px 50px -12px rgba(0, 8, 135, 0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+        body {
+            font-family: 'Epilogue', sans-serif;
+            margin: 0; padding: 0;
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            line-height: 1.7;
+            text-align: center; /* Strict requirement: Center alignment */
+        }
+
+        header { padding: 40px 5%; display: flex; justify-content: center; align-items: center; }
+
+        .logo { height: 44px; cursor: pointer; transition: var(--transition); }
+        .logo:hover { opacity: 0.8; transform: translateY(-1px); }
+
+        .container { max-width: 800px; margin: 0 auto 80px auto; padding: 0 24px; }
+
+        .card {
+            background: white; padding: 60px 40px; border-radius: 12px;
+            box-shadow: var(--shadow-premium); border: 1px solid var(--border-color);
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        h1 { color: var(--primary-blue); font-size: 2.2rem; font-weight: 700; margin-bottom: 16px; letter-spacing: -0.02em; }
+        
+        p.subtitle { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 40px; max-width: 550px; }
+
+        .stat-block {
+            background: var(--gray-light); padding: 24px; border-radius: 8px;
+            border-top: 4px solid var(--primary-blue); font-size: 0.95rem;
+            margin: 24px 0; width: 100%; color: var(--text-dark);
+        }
+
+        .stat-block strong { color: var(--primary-blue); display: block; margin-bottom: 4px; text-transform: uppercase; font-size: 0.75rem; }
+
+        .btn-group { display: flex; gap: 16px; margin-top: 32px; width: 100%; justify-content: center; }
+
+        button, .btn-main {
+            font-family: 'Epilogue', sans-serif; padding: 18px 32px; border-radius: 6px;
+            cursor: pointer; font-weight: 600; transition: var(--transition); font-size: 1rem;
+            border: 1px solid var(--primary-blue);
+        }
+
+        .btn-option { background: white; color: var(--primary-blue); flex: 1; max-width: 160px; }
+        .btn-option:hover { background: var(--primary-blue); color: white; }
+
+        .btn-main {
+            background: var(--primary-blue); color: white; width: 100%; max-width: 450px;
+            border: none; margin-top: 24px; text-decoration: none; display: inline-block;
+            box-shadow: 0 4px 14px 0 rgba(0, 8, 135, 0.2);
+        }
+
+        .btn-main:hover { background: #000666; transform: translateY(-2px); }
+
+        .btn-secondary { background: transparent; color: var(--text-muted); border: 1px solid var(--border-color); font-size: 0.9rem; margin-top: 16px; padding: 12px 24px; }
+
+        #question-zone h3 { color: var(--accent-pink); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 24px; }
+
+        #question-text { font-size: 1.4rem; font-weight: 500; min-height: 100px; max-width: 600px; color: var(--primary-blue); }
+
+        .score-display { font-size: 4rem; font-weight: 700; color: var(--primary-blue); margin: 20px 0; }
+
+        .gauge-container { height: 10px; background: #F1F5F9; border-radius: 10px; margin: 20px 0 40px 0; overflow: hidden; width: 100%; max-width: 400px; }
+
+        .gauge-fill { height: 100%; width: 0%; transition: width 1.2s ease-in-out; }
+
+        .strategy-list { list-style: none; padding: 0; margin: 32px 0; width: 100%; }
+        .strategy-list li { padding: 16px; margin-bottom: 12px; background: #F8FAFC; border-radius: 8px; font-size: 0.95rem; color: var(--primary-blue); }
+
+        footer { padding: 60px 20px; font-size: 0.85rem; color: var(--text-muted); }
+        footer a { color: var(--primary-blue); font-weight: 600; text-decoration: none; }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.75rem; }
+            .btn-group { flex-direction: column; align-items: center; }
+            .btn-option { width: 100%; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="https://homieuxmedia.com/">
+        <img src="logo-homieux.png" alt="Homieux Media" class="logo">
+    </a>
+</header>
+
+<div class="container">
+    <div id="setup-zone" class="card">
+        <h1>Margin Resilience Score</h1>
+        <p class="subtitle">Evaluate your company’s ability to absorb economic shocks and protect profitability in the 2025–2026 Belgian landscape.</p>
+        
+        <div class="stat-block">
+            📍 <strong>Belgium Context 2025–2026</strong>
+            Automatic wage indexation remains the primary pressure on gross margins for Belgian SMEs, with labor costs expected to increase by approximately 3.8% through 2025.
+            <br><small style="opacity:0.7">Source: National Bank of Belgium (NBB) 2025</small>
+        </div>
+
+        <button class="btn-main" onclick="startApp()">Start Strategic Audit</button>
+    </div>
+
+    <div id="question-zone" class="card" style="display:none;">
+        <h3 id="step-title">Question 1/10</h3>
+        <p id="question-text"></p>
+        
+        <div class="btn-group">
+            <button class="btn-option" onclick="handleAnswer(10)">YES</button>
+            <button class="btn-option" onclick="handleAnswer(0)">NO</button>
+        </div>
+    </div>
+
+    <div id="result-zone" class="card" style="display:none;">
+        <h1>Strategic Analysis</h1>
+        
+        <div class="score-display"><span id="score-val">0</span><small style="font-size: 1.5rem; opacity: 0.4;">/100</small></div>
+        
+        <div class="gauge-container">
+            <div id="gauge" class="gauge-fill"></div>
+        </div>
+
+        <h2 id="status-label" style="margin-bottom: 8px;"></h2>
+        <p id="score-msg" style="color: var(--text-muted); margin-bottom: 40px; max-width: 500px;"></p>
+
+        <div class="stat-block">
+            📍 <strong>Belgium Context 2025–2026</strong>
+            Data indicates that SME working capital requirements have risen by 14% on average due to supply chain volatility and payment delay pressures.
+            <br><small style="opacity:0.7">Source: Graydon 2025</small>
+        </div>
+
+        <h3 style="margin-top: 40px; color: var(--primary-blue);">Strategic Interpretations</h3>
+        <div class="stat-block" style="border-top-color: var(--accent-pink);">
+            📍 <strong>Belgium Context 2025–2026</strong>
+            According to recent industrial sentiment, 64% of Belgian technical service firms are prioritizing contract renegotiation to include dynamic pricing clauses.
+            <br><small style="opacity:0.7">Source: Agoria 2026</small>
+        </div>
+
+        <ul class="strategy-list">
+            <li>"Enhancing pricing power to offset inflationary pressure on labor and energy."</li>
+            <li>"Mitigating supplier dependency risk through strategic sourcing diversification."</li>
+            <li>"Optimizing the fixed-to-variable cost ratio to improve shock absorption capacity."</li>
+        </ul>
+
+        <a href="https://calendly.com/homieuxmedia/discovery-call-gratuit-discutons-de-vos-defis" class="btn-main">Book Strategic Discovery – 30 min</a>
+        
+        <button class="btn-secondary" onclick="generatePDF()">Download Executive Report (PDF)</button>
+    </div>
+</div>
+
+<footer>
+    <a href="https://homieuxmedia.com/">Homieux Media</a><br>
+    © 2026 — Data-driven decision support.
+</footer>
+
+<script>
+    const questions = [
+        "Can your current gross margin absorb a 4% wage indexation without immediate price hikes?",
+        "Do you have direct control over your pricing without risking more than 5% volume loss?",
+        "Are your 2026 energy contracts hedged or fixed at more than 60% of expected volume?",
+        "Is your dependency on your top supplier lower than 25% of your total COGS?",
+        "Do you have real-time visibility into net margin per individual project or client?",
+        "Are supplier price increases passed through to customers in fewer than 30 days?",
+        "Has your fixed cost overhead as a percentage of revenue decreased in the last 12 months?",
+        "Do you have a formal quarterly process for offloading low-velocity or loss-making services?",
+        "Is your EBITDA margin higher than your specific sub-sector average in Belgium?",
+        "Does your board prioritize margin preservation over pure revenue growth targets?"
+    ];
+
+    let currentStep = 0;
+    let score = 0;
+
+    function startApp() {
+        document.getElementById('setup-zone').style.display = 'none';
+        document.getElementById('question-zone').style.display = 'flex';
+        showQuestion();
+    }
+
+    function showQuestion() {
+        if(currentStep < questions.length) {
+            document.getElementById('step-title').innerText = `Question ${currentStep + 1}/10`;
+            document.getElementById('question-text').innerText = questions[currentStep];
+        } else {
+            showResults();
+        }
+    }
+
+    function handleAnswer(val) {
+        score += val;
+        currentStep++;
+        showQuestion();
+    }
+
+    function showResults() {
+        document.getElementById('question-zone').style.display = 'none';
+        document.getElementById('result-zone').style.display = 'flex';
+        document.getElementById('score-val').innerText = score;
+        
+        const gauge = document.getElementById('gauge');
+        const label = document.getElementById('status-label');
+        const msg = document.getElementById('score-msg');
+        
+        let color, status, text;
+
+        if(score <= 30) {
+            color = "#ef4444"; status = "Critical Risk Zone"; 
+            text = "Your margins are highly sensitive to market volatility. Immediate operational review is recommended to protect solvency.";
+        } else if(score <= 50) {
+            color = "#f59e0b"; status = "Fragile Margin Zone";
+            text = "You are absorbing shocks, but at the cost of your investment capacity. Buffers are insufficient for a prolonged downturn.";
+        } else if(score <= 70) {
+            color = "#3b82f6"; status = "Under Pressure";
+            text = "Your foundation is solid, but Belgian cost-drivers (wages/energy) are eroding your bottom-line competitive edge.";
+        } else if(score <= 90) {
+            color = "#10b981"; status = "Resilient Margin";
+            text = "Strong pricing power and cost control. You are better positioned than the market average to withstand local shocks.";
+        } else {
+            color = "#000887"; status = "Strategic Advantage Zone";
+            text = "Benchmark performance. Your margin structure allows for aggressive market share acquisition while competitors are defensive.";
+        }
+
+        setTimeout(() => {
+            gauge.style.width = score + "%";
+            gauge.style.backgroundColor = color;
+        }, 100);
+        
+        label.innerText = status;
+        label.style.color = color;
+        msg.innerText = text;
+    }
+
+    function generatePDF() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        const dateStr = new Date().toLocaleDateString('en-BE');
+        
+        doc.setFont("helvetica", "bold");
+        doc.setTextColor(0, 8, 135);
+        doc.text("MARGIN RESILIENCE REPORT 2026", 20, 30);
+        
+        doc.setFontSize(12);
+        doc.text(`Result: ${score}/100 - ${document.getElementById('status-label').innerText}`, 20, 45);
+        doc.setFont("helvetica", "normal");
+        doc.text(`Generated on: ${dateStr}`, 20, 52);
+        
+        const splitMsg = doc.splitTextToSize(document.getElementById('score-msg').innerText, 170);
+        doc.text(splitMsg, 20, 65);
+
+        doc.setTextColor(237, 81, 194);
+        doc.text("Executive Recommendations:", 20, 90);
+        doc.setTextColor(0, 0, 0);
+        doc.text("- Conduct labor cost stress tests at 5% indexation levels.\n- Audit pricing elasticity across top 20% client base.\n- Review supplier risk and energy hedging for H2 2026.", 20, 100);
+
+        doc.save(`Margin_Resilience_Score_${dateStr}.pdf`);
+    }
+</script>
+
+</body>
+</html>
